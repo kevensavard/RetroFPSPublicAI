@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/Shotgun.gd" id="1_p1a4k"]
+[ext_resource type="AudioStream" path="res://assets/sound/20 Gauge Single Isolated.wav" id="2_sfx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_body"]
+size = Vector3(0.4, 0.2, 1.2)
+
+[sub_resource type="QuadMesh" id="QuadMesh_muzzle"]
+size = Vector2(0.6, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flash"]
+albedo_color = Color(1, 0.8, 0.6, 1)
+emission_enabled = true
+emission = Color(2, 1.5, 1, 1)
+emission_energy_multiplier = 2.0
+
+[node name="Shotgun" type="Node3D"]
+script = ExtResource("1_p1a4k")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_body")
+material_override = SubResource("StandardMaterial3D_flash")
+transform = Transform3D(0.8, 0, 0, 0, 0.3, 0, 0, 0, 0.8, 0.2, -0.1, -0.6)
+
+[node name="MuzzleFlash" type="MeshInstance3D" parent="."]
+mesh = SubResource("QuadMesh_muzzle")
+material_override = SubResource("StandardMaterial3D_flash")
+position = Vector3(0.2, -0.05, -0.8)
+visible = false
+
+[node name="ShotAudio" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_sfx")
+bus = "SFX"
+unit_db = -3.0
+
+

@@ -1,0 +1,38 @@
+[gd_scene load_steps=11 format=3]
+[ext_resource type="Script" path="res://scripts/core/DamageNumbers.gd" id="9_dmgnum"]
+
+[ext_resource type="Script" path="res://scripts/core/Main.gd" id="1_f5u32"]
+[ext_resource type="PackedScene" path="res://scenes/arena/WaveManager.tscn" id="2_qf5f9"]
+[ext_resource type="PackedScene" path="res://scenes/ui/WaveLabel.tscn" id="3_z4g5g"]
+[ext_resource type="PackedScene" path="res://scenes/ui/XPBar.tscn" id="4_h7m1t"]
+[ext_resource type="PackedScene" path="res://scenes/ui/UpgradeMenu.tscn" id="5_p8s2n"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ReloadIndicator.tscn" id="6_w1q2r"]
+[ext_resource type="PackedScene" path="res://scenes/ui/AmmoDisplay.tscn" id="7_abcde"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HPBar.tscn" id="8_hpbar"]
+[ext_resource type="Script" path="res://scripts/ui/OffscreenIndicatorLayer.gd" id="10_indicator"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_f5u32")
+
+[node name="WaveManager" parent="." instance=ExtResource("2_qf5f9")]
+
+[node name="WaveLabel" parent="." instance=ExtResource("3_z4g5g")]
+
+[node name="XPBar" parent="." instance=ExtResource("4_h7m1t")]
+
+[node name="UpgradeMenu" parent="." instance=ExtResource("5_p8s2n")]
+
+[node name="ReloadIndicator" parent="." instance=ExtResource("6_w1q2r")]
+
+[node name="AmmoDisplay" parent="." instance=ExtResource("7_abcde")]
+
+[node name="HPBar" parent="." instance=ExtResource("8_hpbar")]
+
+[node name="DamageTextLayer" type="CanvasLayer" parent="."]
+script = ExtResource("9_dmgnum")
+layer = 120
+
+[node name="OffscreenIndicators" type="CanvasLayer" parent="."]
+layer = 110
+script = ExtResource("10_indicator")
+

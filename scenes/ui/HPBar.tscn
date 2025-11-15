@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/HPBar.gd" id="1_hpbar"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp"]
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+
+[node name="HPBar" type="Control"]
+script = ExtResource("1_hpbar")
+anchor_left = 0.02
+anchor_right = 0.25
+anchor_top = 0.02
+anchor_bottom = 0.08
+mouse_filter = 2
+
+[node name="ProgressBar" type="TextureProgressBar" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+stylebox_bg = SubResource("StyleBoxFlat_hp")
+value = 100.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="."]
+anchor_left = 0.02
+anchor_top = -0.6
+anchor_right = 0.3
+anchor_bottom = -0.3
+text = "HP 100 / 100"
+mouse_filter = 2
+

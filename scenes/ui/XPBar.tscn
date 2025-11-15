@@ -1,0 +1,39 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/XPBar.gd" id="1_dv1l6"]
+
+[node name="XPBar" type="Control"]
+script = ExtResource("1_dv1l6")
+anchor_left = 0.2
+anchor_right = 0.8
+anchor_top = 0.94
+anchor_bottom = 0.985
+offset_top = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Flash" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 1, 1, 0.0)
+mouse_filter = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+value = 25.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="."]
+anchor_left = 0.5
+anchor_top = -0.8
+anchor_right = 0.5
+anchor_bottom = -0.8
+offset_left = -60.0
+offset_top = -15.0
+offset_right = 60.0
+offset_bottom = 5.0
+text = "LEVEL 1"
+horizontal_alignment = 1
+mouse_filter = 2
+

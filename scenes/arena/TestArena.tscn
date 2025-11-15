@@ -1,0 +1,161 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/retro_dither.gdshader" id="1_r39ja"]
+[ext_resource type="Script" path="res://scripts/core/PostProcessController.gd" id="2_g2k5b"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_retro"]
+shader = ExtResource("1_r39ja")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_retro_boxes"]
+shader = ExtResource("1_r39ja")
+shader_parameter/albedo_color = Color(0.7, 0.7, 0.7, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_retro_walls"]
+shader = ExtResource("1_r39ja")
+shader_parameter/albedo_color = Color(0.4, 0.4, 0.5, 1)
+
+
+[sub_resource type="Environment" id="Environment_yd7g3"]
+background_mode = 2
+ambient_light_source = 0
+glow_enabled = true
+glow_intensity = 0.6
+ssr_enabled = false
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(40, 0.2, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
+size = Vector3(40, 6, 1)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_21a3t"]
+vertices = PackedVector3Array(-20, 0, -20, 20, 0, -20, 20, 0, 20, -20, 0, 20)
+polygons = PackedInt32Array(0, 1, 2, 0, 2, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_block"]
+size = Vector3(4, 2, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ramp"]
+size = Vector3(3, 0.5, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_visual"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_block"]
+size = Vector3(4, 2, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ramp"]
+size = Vector3(3, 0.5, 8)
+
+[node name="Arena" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, 0, -0.5, -0.25, 0.866, -0.433, 0.433, 0.5, 0.75, 0, 10, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+script = ExtResource("2_g2k5b")
+environment = SubResource("Environment_yd7g3")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_21a3t")
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("BoxShape3D_floor")
+position = Vector3(0, -0.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("BoxMesh_floor")
+material_override = SubResource("ShaderMaterial_retro")
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="NorthWall" type="StaticBody3D" parent="Walls"]
+position = Vector3(0, 2.5, -20)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/NorthWall"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/NorthWall"]
+mesh = SubResource("BoxMesh_wall_visual")
+scale = Vector3(1, 3, 10)
+material_override = SubResource("ShaderMaterial_retro_walls")
+
+[node name="SouthWall" type="StaticBody3D" parent="Walls"]
+position = Vector3(0, 2.5, 20)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Walls/SouthWall"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Walls/SouthWall"]
+mesh = SubResource("BoxMesh_wall_visual")
+scale = Vector3(1, 3, 10)
+material_override = SubResource("ShaderMaterial_retro_walls")
+
+[node name="EastWall" type="StaticBody3D" parent="Walls"]
+position = Vector3(20, 2.5, 0)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Walls/EastWall"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Walls/EastWall"]
+mesh = SubResource("BoxMesh_wall_visual")
+scale = Vector3(10, 3, 1)
+material_override = SubResource("ShaderMaterial_retro_walls")
+
+[node name="WestWall" type="StaticBody3D" parent="Walls"]
+position = Vector3(-20, 2.5, 0)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Walls/WestWall"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Walls/WestWall"]
+mesh = SubResource("BoxMesh_wall_visual")
+scale = Vector3(10, 3, 1)
+material_override = SubResource("ShaderMaterial_retro_walls")
+
+[node name="Boxes" type="Node3D" parent="."]
+
+[node name="Box1" type="StaticBody3D" parent="Boxes"]
+position = Vector3(-6, 1, -6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boxes/Box1"]
+shape = SubResource("BoxShape3D_block")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Boxes/Box1"]
+mesh = SubResource("BoxMesh_block")
+material_override = SubResource("ShaderMaterial_retro_boxes")
+
+[node name="Box2" type="StaticBody3D" parent="Boxes"]
+position = Vector3(8, 1, 5)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Boxes/Box2"]
+shape = SubResource("BoxShape3D_block")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Boxes/Box2"]
+mesh = SubResource("BoxMesh_block")
+material_override = SubResource("ShaderMaterial_retro_boxes")
+
+[node name="Ramp" type="StaticBody3D" parent="Boxes"]
+position = Vector3(0, 0.25, 10)
+rotation = Vector3(-0.35, 0, 0)
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Boxes/Ramp"]
+shape = SubResource("BoxShape3D_ramp")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Boxes/Ramp"]
+mesh = SubResource("BoxMesh_ramp")
+material_override = SubResource("ShaderMaterial_retro_boxes")
+
+[node name="Spawner" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+position = Vector3(0, 1, -10)
+

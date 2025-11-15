@@ -1,0 +1,259 @@
+[gd_scene load_steps=21 format=3 uid="uid://cbgutinjlnfvw"]
+
+[ext_resource type="Shader" uid="uid://jlk6mus5bmjv" path="res://assets/shaders/retro_dither.gdshader" id="1_r39ja"]
+[ext_resource type="Script" uid="uid://b82rrg8vl6oig" path="res://scripts/core/PostProcessController.gd" id="2_g2k5b"]
+
+[sub_resource type="Environment" id="Environment_yd7g3"]
+background_mode = 2
+glow_enabled = true
+glow_intensity = 0.6
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_21a3t"]
+vertices = PackedVector3Array(-160, 0, -160, 160, 0, -160, 160, 0, 160, -160, 0, 160)
+polygons = [PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array()]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(320, 1, 320)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_retro"]
+render_priority = 0
+shader = ExtResource("1_r39ja")
+shader_parameter/albedo_color = Color(0.8, 0.8, 0.8, 1)
+shader_parameter/color_steps = 5.0
+shader_parameter/jitter_strength = 0.01
+shader_parameter/crt_warp = 0.004
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(320, 0.2, 320)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
+size = Vector3(320, 8, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_retro_walls"]
+render_priority = 0
+shader = ExtResource("1_r39ja")
+shader_parameter/albedo_color = Color(0.4, 0.4, 0.5, 1)
+shader_parameter/color_steps = 5.0
+shader_parameter/jitter_strength = 0.01
+shader_parameter/crt_warp = 0.004
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_visual"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_block"]
+size = Vector3(4, 2, 4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_retro_boxes"]
+render_priority = 0
+shader = ExtResource("1_r39ja")
+shader_parameter/albedo_color = Color(0.7, 0.7, 0.7, 1)
+shader_parameter/color_steps = 5.0
+shader_parameter/jitter_strength = 0.01
+shader_parameter/crt_warp = 0.004
+
+[sub_resource type="BoxMesh" id="BoxMesh_block"]
+size = Vector3(4, 2, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ramp"]
+size = Vector3(3, 0.5, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ramp"]
+size = Vector3(3, 0.5, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pillar"]
+size = Vector3(2, 6, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_platform"]
+size = Vector3(10, 0.5, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_platform"]
+size = Vector3(10, 0.5, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_barrier"]
+size = Vector3(2, 2, 14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_barrier"]
+size = Vector3(2, 2, 14)
+
+[node name="Arena" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, 0, -0.5, -0.25, 0.866, -0.433, 0.433, 0.5, 0.75, 0, 10, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_yd7g3")
+script = ExtResource("2_g2k5b")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_21a3t")
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+material_override = SubResource("ShaderMaterial_retro")
+mesh = SubResource("BoxMesh_floor")
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="NorthWall" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -160)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/NorthWall"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/NorthWall"]
+transform = Transform3D(-0.0234688, 0, 368.44238, 0, 3.6102815, 0, -3.8418267, 0, -2.2507267, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_retro_walls")
+mesh = SubResource("BoxMesh_wall_visual")
+
+[node name="SouthWall" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 160)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Walls/SouthWall"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Walls/SouthWall"]
+transform = Transform3D(0.15078332, 0, 348.87943, 0, 4.5, 0, -4.940828, 0, 10.64704, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_retro_walls")
+mesh = SubResource("BoxMesh_wall_visual")
+
+[node name="EastWall" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 160, 4, 0)
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Walls/EastWall"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Walls/EastWall"]
+transform = Transform3D(338.93158, 0, 0, 0, 4.5, 0, 0, 0, 4.0001082, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_retro_walls")
+mesh = SubResource("BoxMesh_wall_visual")
+
+[node name="WestWall" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, -160, 4, 0)
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Walls/WestWall"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Walls/WestWall"]
+transform = Transform3D(417.80936, 0, 0, 0, 4.5, 0, 0, 0, 4.000104, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_retro_walls")
+mesh = SubResource("BoxMesh_wall_visual")
+
+[node name="Boxes" type="Node3D" parent="."]
+
+[node name="Box1" type="StaticBody3D" parent="Boxes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 1, -48)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boxes/Box1"]
+shape = SubResource("BoxShape3D_block")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Boxes/Box1"]
+material_override = SubResource("ShaderMaterial_retro_boxes")
+mesh = SubResource("BoxMesh_block")
+
+[node name="Box2" type="StaticBody3D" parent="Boxes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 1, 24)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Boxes/Box2"]
+shape = SubResource("BoxShape3D_block")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Boxes/Box2"]
+material_override = SubResource("ShaderMaterial_retro_boxes")
+mesh = SubResource("BoxMesh_block")
+
+[node name="Ramp" type="StaticBody3D" parent="Boxes"]
+transform = Transform3D(1, 0, 0, 0, 0.9393727, 0.3428978, 0, -0.3428978, 0.9393727, 0, 0.25, 72)
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Boxes/Ramp"]
+shape = SubResource("BoxShape3D_ramp")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Boxes/Ramp"]
+material_override = SubResource("ShaderMaterial_retro_boxes")
+mesh = SubResource("BoxMesh_ramp")
+
+[node name="Spawner" type="Node3D" parent="."]
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -120)
+
+[node name="Pillars" type="Node3D" parent="."]
+
+[node name="Pillar1" type="StaticBody3D" parent="Pillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 3, -100)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pillars/Pillar1"]
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pillars/Pillar1"]
+transform = Transform3D(2, 0, 0, 0, 6, 0, 0, 0, 2, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_retro_boxes")
+mesh = SubResource("BoxMesh_wall_visual")
+
+[node name="Pillar2" type="StaticBody3D" parent="Pillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 3, -100)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Pillars/Pillar2"]
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Pillars/Pillar2"]
+transform = Transform3D(2, 0, 0, 0, 6, 0, 0, 0, 2, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_retro_boxes")
+mesh = SubResource("BoxMesh_wall_visual")
+
+[node name="Pillar3" type="StaticBody3D" parent="Pillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 3, 100)
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Pillars/Pillar3"]
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Pillars/Pillar3"]
+transform = Transform3D(2, 0, 0, 0, 6, 0, 0, 0, 2, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_retro_boxes")
+mesh = SubResource("BoxMesh_wall_visual")
+
+[node name="Pillar4" type="StaticBody3D" parent="Pillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 3, 100)
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Pillars/Pillar4"]
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Pillars/Pillar4"]
+transform = Transform3D(2, 0, 0, 0, 6, 0, 0, 0, 2, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_retro_boxes")
+mesh = SubResource("BoxMesh_wall_visual")
+
+[node name="Platforms" type="Node3D" parent="."]
+
+[node name="CentralPlatform" type="StaticBody3D" parent="Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/CentralPlatform"]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/CentralPlatform"]
+material_override = SubResource("ShaderMaterial_retro_boxes")
+mesh = SubResource("BoxMesh_platform")
+
+[node name="SideBarrierLeft" type="StaticBody3D" parent="Platforms"]
+transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, -60, 1, 112)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Platforms/SideBarrierLeft"]
+shape = SubResource("BoxShape3D_barrier")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Platforms/SideBarrierLeft"]
+material_override = SubResource("ShaderMaterial_retro_boxes")
+mesh = SubResource("BoxMesh_barrier")
+
+[node name="SideBarrierRight" type="StaticBody3D" parent="Platforms"]
+transform = Transform3D(0.9689124, 0, -0.24740396, 0, 1, 0, 0.24740396, 0, 0.9689124, 60, 1, -112)
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Platforms/SideBarrierRight"]
+shape = SubResource("BoxShape3D_barrier")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Platforms/SideBarrierRight"]
+material_override = SubResource("ShaderMaterial_retro_boxes")
+mesh = SubResource("BoxMesh_barrier")

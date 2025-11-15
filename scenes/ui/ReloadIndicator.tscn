@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/ReloadIndicator.gd" id="1_vg4s0"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0, 0, 0, 0.4)
+
+[node name="ReloadIndicator" type="Control"]
+script = ExtResource("1_vg4s0")
+anchor_left = 0.45
+anchor_right = 0.55
+anchor_top = 0.45
+anchor_bottom = 0.55
+offset_left = -40.0
+offset_right = 40.0
+offset_top = -40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+stylebox_bg = SubResource("StyleBoxFlat_bg")
+fill_mode = 3
+radial_fill_degrees = 360.0
+show_percentage = false
+

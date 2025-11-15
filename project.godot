@@ -1,0 +1,26 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="QuickFPS"
+config/features=PackedStringArray("4.5", "Forward Plus")
+config/icon="res://icon.svg"
+run/main_scene="res://scenes/ui/MainMenu.tscn"
+
+[autoload]
+
+GameState="*res://autoload/GameState.gd"
+InputConfig="*res://autoload/InputMap.gd"
+LevelSystem="*res://autoload/LevelSystem.gd"
+WeaponSystem="*res://autoload/WeaponSystem.gd"
+Settings="*res://autoload/Settings.gd"
+MetaProgression="*res://autoload/MetaProgression.gd"
+UIAudio="*res://autoload/UIAudio.gd"

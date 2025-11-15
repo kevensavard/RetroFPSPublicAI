@@ -1,0 +1,81 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/MetaMenu.gd" id="1_meta"]
+[ext_resource type="Shader" path="res://assets/shaders/pixel_blur.gdshader" id="2_post"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_meta"]
+shader = ExtResource("2_post")
+
+[node name="MetaMenu" type="CanvasLayer"]
+layer = 200
+script = ExtResource("1_meta")
+
+[node name="Root" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+visible = false
+
+[node name="Dimmer" type="ColorRect" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.6)
+material = SubResource("ShaderMaterial_meta")
+
+[node name="Panel" type="Panel" parent="Root"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -240.0
+offset_right = 360.0
+offset_bottom = 240.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Root/Panel/VBoxContainer"]
+text = "ARC CORE LAB"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 32
+
+[node name="ShardLabel" type="Label" parent="Root/Panel/VBoxContainer"]
+text = "Shards: 0"
+horizontal_alignment = 1
+
+[node name="UpgradeList" type="VBoxContainer" parent="Root/Panel/VBoxContainer"]
+theme_override_constants/separation = 12
+size_flags_vertical = 3
+
+[node name="UpgradeTemplate" type="HBoxContainer" parent="Root/Panel/VBoxContainer/UpgradeList"]
+visible = false
+theme_override_constants/separation = 12
+
+[node name="Info" type="VBoxContainer" parent="Root/Panel/VBoxContainer/UpgradeList/UpgradeTemplate"]
+size_flags_horizontal = 3
+
+[node name="UpgradeTitle" type="Label" parent="Root/Panel/VBoxContainer/UpgradeList/UpgradeTemplate/Info"]
+text = "Upgrade"
+theme_override_font_sizes/font_size = 20
+
+[node name="UpgradeDesc" type="Label" parent="Root/Panel/VBoxContainer/UpgradeList/UpgradeTemplate/Info"]
+text = "Description"
+
+[node name="BuyButton" type="Button" parent="Root/Panel/VBoxContainer/UpgradeList/UpgradeTemplate"]
+text = "BUY"
+size_flags_horizontal = 1
+
+[node name="CloseButton" type="Button" parent="Root/Panel/VBoxContainer"]
+text = "Close"
+

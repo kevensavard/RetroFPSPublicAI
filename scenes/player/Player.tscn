@@ -1,0 +1,42 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/Player.gd" id="1_rdhip"]
+[ext_resource type="Script" path="res://scripts/player/UpgradeHandler.gd" id="2_tuz9c"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4a2jm"]
+radius = 0.4
+height = 1.8
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_rdhip")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+position = Vector3(0, 1.6, 0)
+fov = 100.0
+far = 600.0
+
+[node name="Head" type="Node3D" parent="."]
+position = Vector3(0, 1.6, 0)
+
+[node name="Arms" type="Node3D" parent="Head"]
+position = Vector3(0, 0, 0.4)
+
+[node name="UpgradeHandler" type="Node" parent="."]
+script = ExtResource("2_tuz9c")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_4a2jm")
+
+[node name="GroundCheck" type="RayCast3D" parent="."]
+target_position = Vector3(0, -1.5, 0)
+enabled = true
+
+[node name="WallCheckLeft" type="RayCast3D" parent="."]
+target_position = Vector3(-0.8, 0.2, 0)
+enabled = true
+
+[node name="WallCheckRight" type="RayCast3D" parent="."]
+target_position = Vector3(0.8, 0.2, 0)
+enabled = true
+

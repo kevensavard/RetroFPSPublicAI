@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/XPOrb.gd" id="1_c0fxa"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_vx1qr"]
+radius = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j9p6f"]
+albedo_color = Color(0.6, 1, 0.6, 1)
+emission_enabled = true
+emission = Color(0.4, 1, 0.4, 1)
+emission_energy_multiplier = 1.5
+shading_mode = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_j2vbk"]
+radial_segments = 18
+rings = 9
+
+[node name="XPOrb" type="Area3D"]
+script = ExtResource("1_c0fxa")
+monitoring = true
+monitorable = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_vx1qr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_j2vbk")
+material_override = SubResource("StandardMaterial3D_j9p6f")
+scale = Vector3(0.4, 0.4, 0.4)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+omni_range = 2.0
+light_energy = 0.8
+

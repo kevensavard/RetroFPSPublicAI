@@ -1,0 +1,172 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/PauseMenu.gd" id="1_h9a1r"]
+[ext_resource type="Script" path="res://scripts/ui/SettingsMenu.gd" id="2_sett"]
+[sub_resource type="Theme" id="Theme_gn3f5"]
+
+[node name="PauseLayer" type="CanvasLayer"]
+process_mode = 2
+layer = 60
+
+[node name="PauseMenu" type="Control" parent="."]
+script = ExtResource("1_h9a1r")
+theme = SubResource("Theme_gn3f5")
+mouse_filter = 2
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="Panel" parent="PauseMenu"]
+offset_left = 300.0
+offset_top = 180.0
+offset_right = 1020.0
+offset_bottom = 520.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PauseMenu/Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+theme_override_constants/separation = 24
+
+[node name="InventoryPanel" type="Panel" parent="PauseMenu/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(320, 0)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/Panel/HBoxContainer/InventoryPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+theme_override_constants/separation = 12
+
+[node name="InventoryTitle" type="Label" parent="PauseMenu/Panel/HBoxContainer/InventoryPanel/VBoxContainer"]
+text = "UPGRADES"
+theme_override_font_sizes/font_size = 20
+
+[node name="InventoryList" type="RichTextLabel" parent="PauseMenu/Panel/HBoxContainer/InventoryPanel/VBoxContainer"]
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_active = true
+mouse_filter = 2
+text = "[i]Collect upgrades to see them here[/i]"
+
+[node name="ButtonPanel" type="Panel" parent="PauseMenu/Panel/HBoxContainer"]
+custom_minimum_size = Vector2(240, 0)
+size_flags_horizontal = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/Panel/HBoxContainer/ButtonPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+theme_override_constants/separation = 18
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/Panel/HBoxContainer/ButtonPanel/VBoxContainer"]
+text = "Resume"
+size_flags_horizontal = 3
+
+[node name="SettingsButton" type="Button" parent="PauseMenu/Panel/HBoxContainer/ButtonPanel/VBoxContainer"]
+text = "Settings"
+size_flags_horizontal = 3
+
+[node name="QuitButton" type="Button" parent="PauseMenu/Panel/HBoxContainer/ButtonPanel/VBoxContainer"]
+text = "Quit"
+size_flags_horizontal = 3
+
+[node name="SettingsMenu" type="Control" parent="PauseMenu"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -260.0
+offset_right = 360.0
+offset_bottom = 260.0
+script = ExtResource("2_sett")
+
+[node name="Panel" type="Panel" parent="PauseMenu/SettingsMenu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/SettingsMenu/Panel"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -220.0
+offset_right = 300.0
+offset_bottom = 220.0
+theme_override_constants/separation = 18
+
+[node name="SensitivityLabel" type="Label" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+text = "Mouse Sensitivity"
+horizontal_alignment = 1
+
+[node name="SensitivitySlider" type="HSlider" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+min_value = 0.2
+max_value = 3.0
+step = 0.05
+custom_minimum_size = Vector2(0, 32)
+
+[node name="VolumeLabel" type="Label" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+text = "Overall Volume"
+horizontal_alignment = 1
+
+[node name="VolumeSlider" type="HSlider" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+custom_minimum_size = Vector2(0, 32)
+
+[node name="FXLabel" type="Label" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+text = "FX Volume"
+horizontal_alignment = 1
+
+[node name="FXSlider" type="HSlider" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+custom_minimum_size = Vector2(0, 32)
+
+[node name="MusicLabel" type="Label" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+text = "Music Volume"
+horizontal_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+custom_minimum_size = Vector2(0, 32)
+
+[node name="FOVLabel" type="Label" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+text = "Field of View"
+horizontal_alignment = 1
+
+[node name="FOVSlider" type="HSlider" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+min_value = 60.0
+max_value = 110.0
+step = 1.0
+custom_minimum_size = Vector2(0, 32)
+
+[node name="FullscreenCheck" type="CheckBox" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+text = "Fullscreen"
+
+[node name="BackButton" type="Button" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+text = "Back"
+
