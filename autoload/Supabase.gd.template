@@ -1,0 +1,121 @@
+extends Node
+
+# Supabase configuration
+# TODO: Replace these with environment variables or secure storage in production
+# Copy this file to Supabase.gd and fill in your actual Supabase credentials
+const SUPABASE_URL := "YOUR_SUPABASE_URL_HERE"
+const SUPABASE_KEY := "YOUR_SUPABASE_ANON_KEY_HERE"
+
+var headers: PackedStringArray = [
+	"Content-Type: application/json",
+	"Prefer: return=representation",
+	"apikey: %s" % SUPABASE_KEY,
+	"Authorization: Bearer %s" % SUPABASE_KEY
+]
+
+# Active HTTP requests to prevent garbage collection
+var _active_requests: Array[HTTPRequest] = []
+
+
+func _ready() -> void:
+	# Clean up finished requests periodically
+	pass
+
+
+# Submit score directly to leaderboard table using anon key (demo mode)
+# Keep signature backward-compatible; duration_ms optional (ignored if column not present)
+func insert_score(player_name: String, score: int, upgrades: String, callback: Callable, duration_ms: int = 0) -> void:
+	var body := {
+		"player_name": player_name,
+		"score": score,
+		"upgrades": upgrades
+	}
+	var json := JSON.stringify(body)
+	print("Supabase insert body:", json)
+	
+	var http := HTTPRequest.new()
+	add_child(http)
+	_active_requests.append(http)
+	
+	# Connect callback and cleanup together
+	http.request_completed.connect(func(result: int, response_code: int, response_headers: PackedStringArray, response_body: PackedByteArray):
+		var text := response_body.get_string_from_utf8()
+		print("Supabase submit HTTP ", response_code, " result=", result, " body=", text)
+		if callback.is_valid():
+			callback.call(result, response_code, response_headers, response_body)
+		if http in _active_requests:
+			_active_requests.erase(http)
+		http.queue_free()
+	)
+	
+	var error := http.request(
+		"%s/rest/v1/leaderboard" % SUPABASE_URL,
+		headers,
+		HTTPClient.METHOD_POST,
+		json
+	)
+	
+	if error != OK:
+		push_error("Failed to submit score to Supabase: %d" % error)
+		if callback.is_valid():
+			callback.call(ERR_CANT_CONNECT, HTTPClient.STATUS_CONNECTION_ERROR, PackedStringArray(), PackedByteArray())
+		if http in _active_requests:
+			_active_requests.erase(http)
+		http.queue_free()
+
+
+# Fetch top scores via RPC first, fallback to public view
+func fetch_top_scores(limit: int = 20, callback: Callable = Callable()) -> void:
+	var http := HTTPRequest.new()
+	add_child(http)
+	_active_requests.append(http)
+	
+	# After first request completes, optionally fallback
+	var tried_fallback := false
+	
+	http.request_completed.connect(func(result: int, response_code: int, response_headers: PackedStringArray, response_body: PackedByteArray):
+		var text := response_body.get_string_from_utf8()
+		print("Supabase fetch HTTP ", response_code, " result=", result, " body.len=", text.length())
+		if response_code == 200:
+			# OK from RPC
+			if callback.is_valid():
+				callback.call(result, response_code, response_headers, response_body)
+			if http in _active_requests:
+				_active_requests.erase(http)
+			http.queue_free()
+			return
+		# Fallback to public view if RPC not deployed
+		if not tried_fallback:
+			tried_fallback = true
+			var url_view := "%s/rest/v1/leaderboard_public?select=*&limit=%d" % [SUPABASE_URL, limit]
+			var err2 := http.request(url_view, headers, HTTPClient.METHOD_GET)
+			if err2 != OK:
+				if callback.is_valid():
+					callback.call(ERR_CANT_CONNECT, HTTPClient.STATUS_CONNECTION_ERROR, PackedStringArray(), PackedByteArray())
+				if http in _active_requests:
+					_active_requests.erase(http)
+				http.queue_free()
+			return
+		# If fallback response also not 200, return to caller
+		if callback.is_valid():
+			callback.call(result, response_code, response_headers, response_body)
+		if http in _active_requests:
+			_active_requests.erase(http)
+		http.queue_free()
+	)
+	
+	# Try RPC first (works if you created it); otherwise we fall back
+	var url := "%s/rest/v1/rpc/get_leaderboard_rpc" % SUPABASE_URL
+	var error := http.request(url, headers, HTTPClient.METHOD_POST, "{}")
+	if error != OK:
+		# Immediate fallback
+		var url_view := "%s/rest/v1/leaderboard_public?select=*&limit=%d" % [SUPABASE_URL, limit]
+		var err2 := http.request(url_view, headers, HTTPClient.METHOD_GET)
+		if err2 != OK:
+			push_error("Failed to fetch leaderboard from Supabase: %d" % err2)
+			if callback.is_valid():
+				callback.call(ERR_CANT_CONNECT, HTTPClient.STATUS_CONNECTION_ERROR, PackedStringArray(), PackedStringArray(), PackedByteArray())
+			if http in _active_requests:
+				_active_requests.erase(http)
+			http.queue_free()
+

@@ -4,7 +4,7 @@ extends Node3D
 @export var cooldown := 1.5
 @export var damage := 120.0
 @export var pierce_count := 3
-@export var range := 200.0
+@export var max_range := 200.0
 @export var shockwave_radius := 4.0
 @export var shockwave_damage := 40.0
 @export var flash_time := 0.12
@@ -55,7 +55,7 @@ func _fire_railgun() -> void:
 	var direction := -camera_transform.basis.z
 	var query := PhysicsRayQueryParameters3D.new()
 	query.from = origin
-	query.to = origin + direction * range
+	query.to = origin + direction * max_range
 	query.hit_from_inside = true
 	query.collide_with_areas = true
 

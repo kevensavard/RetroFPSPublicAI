@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://c36qtdv0balb5"]
+
+[ext_resource type="Script" uid="uid://c3x41kd4y4jiq" path="res://scripts/enemies/Robot.gd" id="1_robot"]
+[ext_resource type="PackedScene" uid="uid://bpjnpqenad8hp" path="res://assets/robot/base_basic_pbr.fbx" id="2_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_robot"]
+size = Vector3(0.8, 1.9865234, 0.8)
+
+[node name="Robot" type="CharacterBody3D"]
+script = ExtResource("1_robot")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7791574, -0.2819748)
+shape = SubResource("BoxShape3D_robot")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+height = 1.5
+radius = 0.4
+
+[node name="Cannon" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+
+[node name="MuzzleFlash" type="GPUParticles3D" parent="Cannon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21420574, 0.73740757)
+visible = false
+emitting = false
+amount = 30
+lifetime = 0.15
+one_shot = true
+
+[node name="GlowLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+light_color = Color(1, 0.3, 0.2, 1)
+light_energy = 2000.0
+omni_range = 6.0

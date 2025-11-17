@@ -4,6 +4,7 @@ extends Control
 @onready var play_button: Button = $ButtonCenter/ButtonContainer/PlayButton
 @onready var perks_button: Button = $ButtonCenter/ButtonContainer/PerksButton
 @onready var settings_button: Button = $ButtonCenter/ButtonContainer/SettingsButton
+@onready var leaderboard_button: Button = $ButtonCenter/ButtonContainer/LeaderboardButton
 @onready var quit_button: Button = $ButtonCenter/ButtonContainer/QuitButton
 @onready var settings_menu: Control = $SettingsMenu
 @onready var meta_menu: CanvasLayer = $MetaMenu
@@ -14,6 +15,8 @@ func _ready() -> void:
 	play_button.pressed.connect(_on_play_pressed)
 	perks_button.pressed.connect(_on_perks_pressed)
 	settings_button.pressed.connect(_on_settings_pressed)
+	if leaderboard_button:
+		leaderboard_button.pressed.connect(_on_leaderboard_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
 	settings_menu.connect("back_pressed", Callable(self, "_on_settings_closed"))
 	if meta_menu and meta_menu.has_signal("closed"):
@@ -21,6 +24,8 @@ func _ready() -> void:
 	_setup_button_fx(play_button)
 	_setup_button_fx(perks_button)
 	_setup_button_fx(settings_button)
+	if leaderboard_button:
+		_setup_button_fx(leaderboard_button)
 	_setup_button_fx(quit_button)
 
 
@@ -50,6 +55,11 @@ func _on_settings_pressed() -> void:
 	button_container.visible = false
 	settings_menu.show_menu()
 	animator.play("settings")
+
+
+func _on_leaderboard_pressed() -> void:
+	_play_click()
+	get_tree().change_scene_to_file("res://scenes/ui/Leaderboard.tscn")
 
 
 func _on_quit_pressed() -> void:

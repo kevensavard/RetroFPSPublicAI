@@ -4,8 +4,9 @@ signal closed
 
 @onready var root: Control = $Root
 @onready var shard_label: Label = $Root/Panel/VBoxContainer/ShardLabel
-@onready var upgrade_list: VBoxContainer = $Root/Panel/VBoxContainer/UpgradeList
-@onready var template: HBoxContainer = $Root/Panel/VBoxContainer/UpgradeList/UpgradeTemplate
+@onready var scroll_container: ScrollContainer = $Root/Panel/VBoxContainer/ScrollContainer
+@onready var upgrade_list: VBoxContainer = $Root/Panel/VBoxContainer/ScrollContainer/UpgradeList
+@onready var template: HBoxContainer = $Root/Panel/VBoxContainer/ScrollContainer/UpgradeList/UpgradeTemplate
 @onready var close_button: Button = $Root/Panel/VBoxContainer/CloseButton
 @onready var meta := get_node("/root/MetaProgression")
 
@@ -59,7 +60,8 @@ func _populate_upgrades() -> void:
 		var level: int = meta.get_upgrade_level(id)
 		var max_level: int = def.get("max_level", 0)
 		var cost: int = meta.get_upgrade_cost(id)
-		title.text = "%s (Lv %d/%s)" % [def.label, level, max_level if max_level > 0 else "∞"]
+		var max_level_str: String = str(max_level) if max_level > 0 else "∞"
+		title.text = "%s (Lv %d/%s)" % [def.label, level, max_level_str]
 		desc.text = def.description
 
 		if cost < 0:
@@ -84,4 +86,3 @@ func _on_buy_upgrade(upgrade_id: String) -> void:
 func _on_shards_changed(_amount: int) -> void:
 	if root.visible:
 		_populate_upgrades()
-

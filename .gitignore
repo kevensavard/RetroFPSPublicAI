@@ -1,3 +1,6 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Sensitive files - Supabase keys
+autoload/Supabase.gd

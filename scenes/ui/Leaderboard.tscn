@@ -1,0 +1,59 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/Leaderboard.gd" id="1_leader"]
+[ext_resource type="PackedScene" path="res://scenes/ui/UpgradeTooltip.tscn" id="2_tooltip"]
+
+[node name="Leaderboard" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_leader")
+
+[node name="Overlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.8)
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -220.0
+offset_right = 260.0
+offset_bottom = 220.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 12
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+
+[node name="Title" type="Label" parent="Panel/VBoxContainer"]
+text = "LEADERBOARD"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 32
+
+[node name="ListContainer" type="VBoxContainer" parent="Panel/VBoxContainer"]
+size_flags_vertical = 3
+
+[node name="RefreshButton" type="Button" parent="Panel/VBoxContainer"]
+text = "Refresh"
+
+[node name="BackButton" type="Button" parent="Panel/VBoxContainer"]
+text = "Back to Title"
+
+[node name="UpgradeTooltip" parent="." instance=ExtResource("2_tooltip")]
+visible = false
+process_mode = 4
+z_index = 100
+

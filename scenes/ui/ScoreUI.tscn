@@ -1,0 +1,40 @@
+[gd_scene load_steps=2 format=3 uid="uid://cb6jobmy32o5"]
+
+[ext_resource type="Script" uid="uid://c7ywuhpeidjv0" path="res://scripts/ui/ScoreUI.gd" id="1_score"]
+
+[node name="ScoreUI" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 40.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+script = ExtResource("1_score")
+
+[node name="ScoreRow" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 0
+offset_top = 64.0
+offset_right = 260.0
+offset_bottom = 98.0
+theme_override_constants/separation = 12
+
+[node name="ScoreLabel" type="Label" parent="ScoreRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "SCORE: 0"
+
+[node name="MultiplierLabel" type="Label" parent="ScoreRow"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 20
+text = "x1.00"
+
+[node name="WaveTimerLabel" type="Label" parent="."]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 0
+offset_top = 140.0
+offset_right = 146.0
+offset_bottom = 163.0
+theme_override_font_sizes/font_size = 16
+text = "NEXT WAVE IN 0.0s"

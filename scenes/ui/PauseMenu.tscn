@@ -1,8 +1,19 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/PauseMenu.gd" id="1_h9a1r"]
 [ext_resource type="Script" path="res://scripts/ui/SettingsMenu.gd" id="2_sett"]
 [sub_resource type="Theme" id="Theme_gn3f5"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_settings"]
+bg_color = Color(0.05, 0.05, 0.05, 0.92)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.6, 1, 0.6)
 
 [node name="PauseLayer" type="CanvasLayer"]
 process_mode = 2
@@ -17,10 +28,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="Panel" type="Panel" parent="PauseMenu"]
-offset_left = 300.0
-offset_top = 180.0
-offset_right = 1020.0
-offset_bottom = 520.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -220.0
+offset_right = 360.0
+offset_bottom = 220.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PauseMenu/Panel"]
 anchors_preset = 15
@@ -87,86 +103,212 @@ size_flags_horizontal = 3
 [node name="SettingsMenu" type="Control" parent="PauseMenu"]
 visible = false
 modulate = Color(1, 1, 1, 0)
+anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -360.0
-offset_top = -260.0
-offset_right = 360.0
-offset_bottom = 260.0
+offset_left = -420.0
+offset_top = -300.0
+offset_right = 420.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("2_sett")
 
 [node name="Panel" type="Panel" parent="PauseMenu/SettingsMenu"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_settings")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/SettingsMenu/Panel"]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -300.0
-offset_top = -220.0
-offset_right = 300.0
-offset_bottom = 220.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="TabContainer" type="HBoxContainer" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="GeneralTab" type="Button" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/TabContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "General"
+toggle_mode = true
+button_pressed = true
+
+[node name="AudioTab" type="Button" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/TabContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Audio"
+toggle_mode = true
+
+[node name="VideoTab" type="Button" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/TabContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Video"
+toggle_mode = true
+
+[node name="ControlsTab" type="Button" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/TabContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Controls"
+toggle_mode = true
+
+[node name="MainScrollContainer" type="ScrollContainer" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ContentContainer" type="VBoxContainer" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 18
 
-[node name="SensitivityLabel" type="Label" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+[node name="GeneralTab" type="VBoxContainer" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="SensitivityLabel" type="Label" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer/GeneralTab"]
+layout_mode = 2
 text = "Mouse Sensitivity"
 horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 
-[node name="SensitivitySlider" type="HSlider" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+[node name="SensitivitySlider" type="HSlider" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer/GeneralTab"]
+layout_mode = 2
 min_value = 0.2
 max_value = 3.0
 step = 0.05
-custom_minimum_size = Vector2(0, 32)
 
-[node name="VolumeLabel" type="Label" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+[node name="AudioTab" type="VBoxContainer" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+visible = false
+theme_override_constants/separation = 18
+
+[node name="VolumeLabel" type="Label" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer/AudioTab"]
+layout_mode = 2
 text = "Overall Volume"
 horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 
-[node name="VolumeSlider" type="HSlider" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+[node name="VolumeSlider" type="HSlider" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer/AudioTab"]
+layout_mode = 2
 min_value = 0.0
 max_value = 1.0
 step = 0.01
-custom_minimum_size = Vector2(0, 32)
 
-[node name="FXLabel" type="Label" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+[node name="FXLabel" type="Label" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer/AudioTab"]
+layout_mode = 2
 text = "FX Volume"
 horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 
-[node name="FXSlider" type="HSlider" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+[node name="FXSlider" type="HSlider" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer/AudioTab"]
+layout_mode = 2
 min_value = 0.0
 max_value = 1.0
 step = 0.01
-custom_minimum_size = Vector2(0, 32)
 
-[node name="MusicLabel" type="Label" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+[node name="MusicLabel" type="Label" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer/AudioTab"]
+layout_mode = 2
 text = "Music Volume"
 horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 
-[node name="MusicSlider" type="HSlider" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+[node name="MusicSlider" type="HSlider" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer/AudioTab"]
+layout_mode = 2
 min_value = 0.0
 max_value = 1.0
 step = 0.01
-custom_minimum_size = Vector2(0, 32)
 
-[node name="FOVLabel" type="Label" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+[node name="VideoTab" type="VBoxContainer" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+visible = false
+theme_override_constants/separation = 18
+
+[node name="FOVLabel" type="Label" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer/VideoTab"]
+layout_mode = 2
 text = "Field of View"
 horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 
-[node name="FOVSlider" type="HSlider" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+[node name="FOVSlider" type="HSlider" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer/VideoTab"]
+layout_mode = 2
 min_value = 60.0
 max_value = 110.0
 step = 1.0
-custom_minimum_size = Vector2(0, 32)
 
-[node name="FullscreenCheck" type="CheckBox" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+[node name="ResolutionLabel" type="Label" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer/VideoTab"]
+layout_mode = 2
+text = "Resolution"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="ResolutionOption" type="OptionButton" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer/VideoTab"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+
+[node name="FullscreenCheck" type="CheckBox" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer/VideoTab"]
+layout_mode = 2
 text = "Fullscreen"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 
-[node name="BackButton" type="Button" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+[node name="ControlsTab" type="VBoxContainer" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+visible = false
+theme_override_constants/separation = 12
+
+[node name="ControlsLabel" type="Label" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer/ControlsTab"]
+layout_mode = 2
+text = "CONTROLS"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.6, 0.9, 1, 1)
+
+[node name="ControlsList" type="VBoxContainer" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer/ControlsTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="ResetControlsButton" type="Button" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/MainScrollContainer/ContentContainer/ControlsTab"]
+layout_mode = 2
+text = "Reset All Controls"
+theme_override_font_sizes/font_size = 18
+
+[node name="ButtonContainer" type="HBoxContainer" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="BackButton" type="Button" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/ButtonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Back"
+
+[node name="ApplyButton" type="Button" parent="PauseMenu/SettingsMenu/Panel/VBoxContainer/ButtonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Apply"
 

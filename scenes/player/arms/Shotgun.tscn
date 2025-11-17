@@ -1,13 +1,8 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=6 format=3 uid="uid://bc4r8hau6lhoo"]
 
-[ext_resource type="Script" path="res://scripts/weapons/Shotgun.gd" id="1_p1a4k"]
-[ext_resource type="AudioStream" path="res://assets/sound/20 Gauge Single Isolated.wav" id="2_sfx"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_body"]
-size = Vector3(0.4, 0.2, 1.2)
-
-[sub_resource type="QuadMesh" id="QuadMesh_muzzle"]
-size = Vector2(0.6, 0.6)
+[ext_resource type="Script" uid="uid://8db46sa06uii" path="res://scripts/weapons/Shotgun.gd" id="1_script"]
+[ext_resource type="AudioStream" uid="uid://d22pmy3rxy1se" path="res://assets/sound/20 Gauge Single Isolated.wav" id="2_sfx"]
+[ext_resource type="PackedScene" uid="uid://cqcriq3jtotr6" path="res://assets/RetroWeaponsPack/Guns/Shotgun_01/FbxFiles/Shotgun_01.fbx" id="3_model"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flash"]
 albedo_color = Color(1, 0.8, 0.6, 1)
@@ -15,23 +10,25 @@ emission_enabled = true
 emission = Color(2, 1.5, 1, 1)
 emission_energy_multiplier = 2.0
 
-[node name="Shotgun" type="Node3D"]
-script = ExtResource("1_p1a4k")
+[sub_resource type="QuadMesh" id="QuadMesh_muzzle"]
+size = Vector2(0.6, 0.6)
 
-[node name="Body" type="MeshInstance3D" parent="."]
-mesh = SubResource("BoxMesh_body")
-material_override = SubResource("StandardMaterial3D_flash")
-transform = Transform3D(0.8, 0, 0, 0, 0.3, 0, 0, 0, 0.8, 0.2, -0.1, -0.6)
+[node name="Shotgun" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.36392283)
+script = ExtResource("1_script")
+
+[node name="Model" parent="." instance=ExtResource("3_model")]
+transform = Transform3D(-1.3411e-07, 0, 2.8, 0, 2.8, 0, -2.8, 0, -1.3411e-07, 0.32, -0.38, -0.94)
 
 [node name="MuzzleFlash" type="MeshInstance3D" parent="."]
-mesh = SubResource("QuadMesh_muzzle")
-material_override = SubResource("StandardMaterial3D_flash")
-position = Vector3(0.2, -0.05, -0.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30611086, -0.16735496, -2.7811072)
 visible = false
+material_override = SubResource("StandardMaterial3D_flash")
+mesh = SubResource("QuadMesh_muzzle")
 
 [node name="ShotAudio" type="AudioStreamPlayer3D" parent="."]
 stream = ExtResource("2_sfx")
 bus = "SFX"
-unit_db = -3.0
 
-
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Model")
